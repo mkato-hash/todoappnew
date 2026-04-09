@@ -9,8 +9,8 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: "ToDo リスト",
-  description: "シンプルなToDo管理アプリ",
+  title: "ToDo リスト - 高機能版",
+  description: "優先度・カテゴリ・締め切り対応の高機能ToDoアプリ",
 };
 
 export default function RootLayout({

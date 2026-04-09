@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f1f5f9;
-  --foreground: #0f172a;
+  --background: #f0fdf4;
+  --foreground: #14532d;
+  --accent: #16a34a;
+  --accent-hover: #15803d;
+  --accent-light: #dcfce7;
+  --accent-border: #86efac;
 }
 
 body {
@@ -26,8 +30,8 @@ body {
 }
 
 .todo-checkbox:checked {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .todo-checkbox:checked::after {
@@ -44,5 +48,58 @@ body {
 }
 
 .todo-checkbox:hover:not(:checked) {
-  border-color: #4f46e5;
+  border-color: var(--accent);
+}
+
+/* アニメーション定義 */
+@keyframes todo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes todo-exit {
+  from {
+    opacity: 1;
+    transform: scaleY(1);
+    max-height: 80px;
+  }
+  to {
+    opacity: 0;
+    transform: scaleY(0);
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@keyframes todo-complete {
+  0% {
+    background-color: transparent;
+  }
+  30% {
+    background-color: var(--accent-light);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.todo-item-enter {
+  animation: todo-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.todo-item-exit {
+  animation: todo-exit 0.25s ease-in forwards;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.todo-item-complete {
+  animation: todo-complete 0.5s ease-out;
 }
