@@ -123,16 +123,16 @@ export default function TodoApp() {
   if (!mounted) return null;
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-start justify-center py-12 px-4">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-start justify-center py-12 px-4">
       <div className="w-full max-w-2xl">
         {/* ヘッダー */}
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-green-900 tracking-tight">
+          <h1 className="text-4xl font-bold text-slate-800 tracking-tight">
             ToDo リスト
           </h1>
           {total > 0 && (
-            <p className="mt-3 text-sm text-green-700">
-              {total}件中 <span className="text-green-600 font-semibold">{remaining}件</span> 残っています
+            <p className="mt-3 text-sm text-slate-600">
+              {total}件中 <span className="text-blue-600 font-semibold">{remaining}件</span> 残っています
             </p>
           )}
 
@@ -141,24 +141,24 @@ export default function TodoApp() {
             <div className="mt-6 flex items-center justify-center gap-8">
               {/* プログレスバー */}
               <div className="flex-1 max-w-xs">
-                <div className="h-2 bg-green-100 rounded-full overflow-hidden">
+                <div className="h-2 bg-blue-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-green-500 transition-all duration-700 ease-out"
+                    className="h-full bg-blue-500 transition-all duration-700 ease-out"
                     style={{ width: `${rate}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-green-700 font-medium">{rate}% 完了</p>
+                <p className="mt-2 text-xs text-blue-600 font-medium">{rate}% 完了</p>
               </div>
 
               {/* 円グラフ */}
               <svg width="80" height="80" viewBox="0 0 80 80" className="flex-shrink-0">
-                <circle cx="40" cy="40" r="32" fill="none" stroke="#dcfce7" strokeWidth="6" />
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#dbeafe" strokeWidth="6" />
                 <circle
                   cx="40"
                   cy="40"
                   r="32"
                   fill="none"
-                  stroke="#16a34a"
+                  stroke="#2563eb"
                   strokeWidth="6"
                   strokeDasharray={`${2 * Math.PI * 32}`}
                   strokeDashoffset={`${2 * Math.PI * 32 - (rate / 100) * 2 * Math.PI * 32}`}
@@ -166,7 +166,7 @@ export default function TodoApp() {
                   transform="rotate(-90 40 40)"
                   style={{ transition: "stroke-dashoffset 0.7s ease-out" }}
                 />
-                <text x="40" y="46" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#16a34a">
+                <text x="40" y="46" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#2563eb">
                   {rate}%
                 </text>
               </svg>
@@ -178,7 +178,7 @@ export default function TodoApp() {
         <div className="mb-6 flex justify-end">
           <Link
             href="/register"
-            className="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 inline-flex items-center gap-2"
+            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 inline-flex items-center gap-2"
           >
             <span>＋</span>
             <span>タスクを追加</span>
@@ -186,7 +186,7 @@ export default function TodoApp() {
         </div>
 
         {/* フィルターバー */}
-        <div className="bg-white rounded-2xl shadow-sm border border-green-200 p-4 mb-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
           {/* カテゴリタブ */}
           <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
             {(["all", "work", "private", "other"] as (Category | "all")[]).map((cat) => (
@@ -195,8 +195,8 @@ export default function TodoApp() {
                 onClick={() => setFilter({ ...filter, category: cat })}
                 className={`px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all ${
                   filter.category === cat
-                    ? "bg-green-600 text-white"
-                    : "bg-green-50 text-green-700 border border-green-200 hover:border-green-400"
+                    ? "bg-blue-600 text-white"
+                    : "bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-400"
                 }`}
               >
                 {cat === "all" ? "すべて" : categoryLabel[cat as Category].label}
@@ -209,7 +209,7 @@ export default function TodoApp() {
             <select
               value={filter.priority}
               onChange={(e) => setFilter({ ...filter, priority: e.target.value as Priority | "all" })}
-              className="px-3 py-2 text-sm border border-green-200 rounded-lg outline-none bg-white text-green-900 hover:border-green-400 focus:border-green-600"
+              className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white text-slate-700 hover:border-slate-400 focus:border-blue-600"
             >
               <option value="all">優先度: すべて</option>
               <option value="high">優先度: 高</option>
@@ -220,7 +220,7 @@ export default function TodoApp() {
             <select
               value={filter.status}
               onChange={(e) => setFilter({ ...filter, status: e.target.value as FilterState["status"] })}
-              className="px-3 py-2 text-sm border border-green-200 rounded-lg outline-none bg-white text-green-900 hover:border-green-400 focus:border-green-600"
+              className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white text-slate-700 hover:border-slate-400 focus:border-blue-600"
             >
               <option value="all">状態: すべて</option>
               <option value="active">状態: 残り</option>
@@ -231,7 +231,7 @@ export default function TodoApp() {
 
         {/* タスクリスト */}
         {filteredTodos.length === 0 ? (
-          <div className="text-center py-16 text-green-400">
+          <div className="text-center py-16 text-slate-300">
             <div className="text-5xl mb-3">📝</div>
             <p className="text-sm">{total === 0 ? "タスクがまだありません" : "フィルター条件に該当するタスクがありません"}</p>
           </div>
@@ -246,8 +246,8 @@ export default function TodoApp() {
                   completingIds.has(todo.id) ? "todo-item-complete" : ""
                 } ${
                   todo.completed
-                    ? "border-green-100 opacity-60"
-                    : "border-green-200 hover:border-green-300"
+                    ? "border-slate-100 opacity-60"
+                    : "border-slate-200 hover:border-slate-300"
                 }`}
                 onAnimationEnd={(e) => {
                   if (e.animationName === "todo-enter") handleAnimationEnd(todo.id, "enter");
@@ -275,8 +275,8 @@ export default function TodoApp() {
                       <span
                         className={`block text-sm transition-all duration-200 ${
                           todo.completed
-                            ? "line-through text-green-400"
-                            : "text-green-900"
+                            ? "line-through text-slate-400"
+                            : "text-slate-900"
                         }`}
                       >
                         {todo.text}
@@ -310,7 +310,7 @@ export default function TodoApp() {
                   {/* 削除ボタン */}
                   <button
                     onClick={() => deleteTodo(todo.id)}
-                    className="p-2 text-green-300 hover:text-red-400 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer flex-shrink-0"
+                    className="p-2 text-slate-300 hover:text-red-400 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer flex-shrink-0"
                     aria-label={`${todo.text} を削除する`}
                   >
                     <svg
@@ -342,7 +342,7 @@ export default function TodoApp() {
           <div className="mt-6 text-center">
             <button
               onClick={() => setTodos((prev) => prev.filter((t) => !t.completed))}
-              className="text-xs text-green-400 hover:text-red-400 transition-colors duration-200 cursor-pointer"
+              className="text-xs text-slate-400 hover:text-red-400 transition-colors duration-200 cursor-pointer"
             >
               完了済みをすべて削除
             </button>

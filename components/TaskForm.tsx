@@ -50,24 +50,24 @@ export default function TaskForm() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-start justify-center py-12 px-4">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-start justify-center py-12 px-4">
       <div className="w-full max-w-2xl">
         {/* ヘッダー */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-green-600 hover:text-green-700 font-medium text-sm mb-4 transition-colors"
+            className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 font-medium text-sm mb-4 transition-colors"
           >
             <span>←</span>
             <span>戻る</span>
           </Link>
-          <h1 className="text-4xl font-bold text-green-900 tracking-tight">
+          <h1 className="text-4xl font-bold text-slate-800 tracking-tight">
             新しいタスクを追加
           </h1>
         </div>
 
         {/* フォームエリア */}
-        <div className="bg-white rounded-2xl shadow-md border border-green-200 p-8">
+        <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-8">
           <div className="flex gap-3 mb-6">
             <input
               ref={inputRef}
@@ -76,7 +76,7 @@ export default function TaskForm() {
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
               placeholder="タスクを入力..."
-              className="flex-1 text-lg text-green-900 placeholder-green-400 outline-none bg-transparent border-b-2 border-green-200 pb-2 focus:border-green-600 transition-colors"
+              className="flex-1 text-lg text-slate-900 placeholder-slate-400 outline-none bg-transparent border-b-2 border-slate-200 pb-2 focus:border-blue-600 transition-colors"
               autoFocus
             />
           </div>
@@ -85,7 +85,7 @@ export default function TaskForm() {
           <div className="space-y-6">
             {/* カテゴリ選択 */}
             <div>
-              <label className="block text-sm font-semibold text-green-700 mb-3">
+              <label className="block text-sm font-semibold text-slate-700 mb-3">
                 カテゴリを選択
               </label>
               <div className="flex gap-3">
@@ -95,8 +95,8 @@ export default function TaskForm() {
                     onClick={() => setInputCategory(cat)}
                     className={`flex-1 px-4 py-3 rounded-lg font-medium transition-all ${
                       inputCategory === cat
-                        ? "bg-green-600 text-white"
-                        : "bg-green-50 text-green-700 border-2 border-green-200 hover:border-green-400"
+                        ? "bg-blue-600 text-white"
+                        : "bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-400"
                     }`}
                   >
                     {categoryLabel[cat].icon} {categoryLabel[cat].label}
@@ -107,7 +107,7 @@ export default function TaskForm() {
 
             {/* 優先度選択 */}
             <div>
-              <label className="block text-sm font-semibold text-green-700 mb-3">
+              <label className="block text-sm font-semibold text-slate-700 mb-3">
                 優先度を選択
               </label>
               <div className="flex gap-3">
@@ -117,8 +117,8 @@ export default function TaskForm() {
                     onClick={() => setInputPriority(p)}
                     className={`flex-1 px-4 py-3 rounded-lg font-medium transition-all ${
                       inputPriority === p
-                        ? "bg-green-600 text-white"
-                        : "bg-green-50 text-green-700 border-2 border-green-200 hover:border-green-400"
+                        ? "bg-blue-600 text-white"
+                        : "bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-400"
                     }`}
                   >
                     {p === "high" ? "🔴 高" : p === "medium" ? "🟡 中" : "🟢 低"}
@@ -129,14 +129,14 @@ export default function TaskForm() {
 
             {/* 締め切り日 */}
             <div>
-              <label className="block text-sm font-semibold text-green-700 mb-3">
+              <label className="block text-sm font-semibold text-slate-700 mb-3">
                 締め切り日（オプション）
               </label>
               <input
                 type="date"
                 value={inputDueDate}
                 onChange={(e) => setInputDueDate(e.target.value)}
-                className="w-full px-4 py-3 text-lg border-2 border-green-200 rounded-lg outline-none bg-white text-green-900 hover:border-green-400 focus:border-green-600 transition-colors"
+                className="w-full px-4 py-3 text-lg border-2 border-slate-200 rounded-lg outline-none bg-white text-slate-900 hover:border-slate-400 focus:border-blue-600 transition-colors"
               />
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function TaskForm() {
             <button
               onClick={handleSubmit}
               disabled={!inputText.trim() || isSubmitting}
-              className="flex-1 px-6 py-3 bg-green-600 hover:bg-green-700 disabled:bg-green-100 disabled:text-green-300 text-white font-semibold rounded-xl transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+              className="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-100 disabled:text-blue-300 text-white font-semibold rounded-xl transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
             >
               {isSubmitting ? "登録中..." : "タスクを登録"}
             </button>
