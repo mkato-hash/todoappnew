@@ -1,69 +1,25 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
-
-type Priority = "high" | "medium" | "low";
-type Category = "work" | "private" | "other";
-
-type Todo = {
-  id: string;
-  text: string;
-  completed: boolean;
-  createdAt: number;
-  priority?: Priority;
-  dueDate?: string;
-  category?: Category;
-};
-
-type FilterState = {
-  category: Category | "all";
-  priority: Priority | "all";
-  status: "all" | "active" | "completed";
-};
-
-const migrateTodo = (raw: unknown): Todo => {
-  const t = raw as Partial<Todo>;
-  return {
-    id: t.id ?? crypto.randomUUID(),
-    text: t.text ?? "",
-    completed: t.completed ?? false,
-    createdAt: t.createdAt ?? Date.now(),
-    priority: t.priority ?? "medium",
-    dueDate: t.dueDate,
-    category: t.category ?? "other",
-  };
-};
-
-const categoryLabel: Record<Category, { label: string; icon: string; color: string; textColor: string }> = {
-  work: { label: "仕事", icon: "💼", color: "bg-blue-100", textColor: "text-blue-700" },
-  private: { label: "プライベート", icon: "🏠", color: "bg-purple-100", textColor: "text-purple-700" },
-  other: { label: "その他", icon: "📌", color: "bg-slate-100", textColor: "text-slate-600" },
-};
-
-const priorityLabel: Record<Priority, string> = {
-  high: "高",
-  medium: "中",
-  low: "低",
-};
-
-const priorityColor: Record<Priority, string> = {
-  high: "bg-red-400",
-  medium: "bg-yellow-400",
-  low: "bg-green-300",
-};
+import { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
+import {
+  type Todo,
+  type FilterState,
+  type Priority,
+  type Category,
+  migrateTodo,
+  categoryLabel,
+  priorityLabel,
+  priorityColor,
+} from "@/types/todo";
 
 export default function TodoApp() {
   const [todos, setTodos] = useState<Todo[]>([]);
-  const [inputText, setInputText] = useState("");
-  const [inputPriority, setInputPriority] = useState<Priority>("medium");
-  const [inputDueDate, setInputDueDate] = useState("");
-  const [inputCategory, setInputCategory] = useState<Category>("other");
   const [mounted, setMounted] = useState(false);
   const [filter, setFilter] = useState<FilterState>({ category: "all", priority: "all", status: "all" });
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set());
   const [completingIds, setComplementingIds] = useState<Set<string>>(new Set());
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("todos");
@@ -75,6 +31,14 @@ export default function TodoApp() {
         // 破損したデータは無視
       }
     }
+
+    // lastAddedId チェック（登録ページから戻ってきた時のアニメーション用）
+    const lastAddedId = localStorage.getItem("lastAddedId");
+    if (lastAddedId) {
+      setNewIds(new Set([lastAddedId]));
+      localStorage.removeItem("lastAddedId");
+    }
+
     setMounted(true);
   }, []);
 
@@ -95,26 +59,6 @@ export default function TodoApp() {
       return matchCategory && matchPriority && matchStatus && !deletingIds.has(t.id);
     });
   }, [todos, filter, deletingIds]);
-
-  const addTodo = () => {
-    const text = inputText.trim();
-    if (!text) return;
-    const newId = crypto.randomUUID();
-    const newTodo: Todo = {
-      id: newId,
-      text,
-      completed: false,
-      createdAt: Date.now(),
-      priority: inputPriority,
-      dueDate: inputDueDate || undefined,
-      category: inputCategory,
-    };
-    setNewIds((prev) => new Set(prev).add(newId));
-    setTodos((prev) => [newTodo, ...prev]);
-    setInputText("");
-    setInputDueDate("");
-    inputRef.current?.focus();
-  };
 
   const toggleTodo = (id: string) => {
     setComplementingIds((prev) => new Set(prev).add(id));
@@ -230,74 +174,15 @@ export default function TodoApp() {
           )}
         </div>
 
-        {/* 入力エリア */}
-        <div className="bg-white rounded-2xl shadow-md border border-green-200 p-5 mb-6">
-          <div className="flex gap-3 mb-4">
-            <input
-              ref={inputRef}
-              type="text"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTodo()}
-              placeholder="新しいタスクを入力..."
-              className="flex-1 text-sm text-green-900 placeholder-green-400 outline-none bg-transparent"
-            />
-            <button
-              onClick={addTodo}
-              disabled={!inputText.trim()}
-              className="px-5 py-2 bg-green-600 hover:bg-green-700 disabled:bg-green-100 disabled:text-green-300 text-white text-sm font-medium rounded-xl transition-all duration-200 cursor-pointer disabled:cursor-not-allowed shrink-0"
-            >
-              追加
-            </button>
-          </div>
-
-          {/* 詳細設定行 */}
-          <div className="flex flex-wrap gap-3 items-end">
-            {/* カテゴリ選択 */}
-            <div className="flex-1 min-w-[120px]">
-              <label className="block text-xs font-medium text-green-700 mb-1">カテゴリ</label>
-              <select
-                value={inputCategory}
-                onChange={(e) => setInputCategory(e.target.value as Category)}
-                className="w-full px-3 py-2 text-sm border border-green-200 rounded-lg outline-none bg-white text-green-900 hover:border-green-400 focus:border-green-600"
-              >
-                <option value="work">💼 仕事</option>
-                <option value="private">🏠 プライベート</option>
-                <option value="other">📌 その他</option>
-              </select>
-            </div>
-
-            {/* 優先度選択 */}
-            <div className="flex-1 min-w-[120px]">
-              <label className="block text-xs font-medium text-green-700 mb-1">優先度</label>
-              <div className="flex gap-2">
-                {(["high", "medium", "low"] as Priority[]).map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => setInputPriority(p)}
-                    className={`flex-1 py-2 px-2 text-xs font-medium rounded-lg transition-all ${
-                      inputPriority === p
-                        ? "bg-green-600 text-white"
-                        : "bg-white border border-green-200 text-green-700 hover:border-green-400"
-                    }`}
-                  >
-                    {priorityLabel[p]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 締め切り日 */}
-            <div className="flex-1 min-w-[120px]">
-              <label className="block text-xs font-medium text-green-700 mb-1">締め切り</label>
-              <input
-                type="date"
-                value={inputDueDate}
-                onChange={(e) => setInputDueDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-green-200 rounded-lg outline-none bg-white text-green-900 hover:border-green-400 focus:border-green-600"
-              />
-            </div>
-          </div>
+        {/* タスク追加ボタン */}
+        <div className="mb-6 flex justify-end">
+          <Link
+            href="/register"
+            className="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <span>＋</span>
+            <span>タスクを追加</span>
+          </Link>
         </div>
 
         {/* フィルターバー */}
